@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import android.Manifest;
+import android.content.pm.PackageManager;
 
 public class LocationActivity extends AppCompatActivity {
 
@@ -30,5 +32,23 @@ public class LocationActivity extends AppCompatActivity {
             tvLocation.setText("Button is clicked");
 
         });
+
+
     }
-}
+    // Check if precise location permission is granted
+    private void checkLocationPermission() {
+
+
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)== PackageManager.PERMISSION_GRANTED){
+            tvLocation.setText("premission granted");
+        }
+        else{
+            String[] permissions = {
+                    Manifest.permission.ACCESS_FINE_LOCATION,  Manifest.permission.ACCESS_COARSE_LOCATION
+            };
+            requestPermissions(permissions, 1);
+        }
+
+        }
+
+        }
