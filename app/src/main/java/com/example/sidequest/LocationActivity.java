@@ -28,8 +28,8 @@ public class LocationActivity extends AppCompatActivity {
         // Set the button click listener
         btnLocation.setOnClickListener(v -> {
 
-            // Display a message to test the button
-            tvLocation.setText("Button is clicked");
+            //call the premission function
+            checkLocationPermission();
 
         });
 
@@ -40,7 +40,7 @@ public class LocationActivity extends AppCompatActivity {
 
 
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)== PackageManager.PERMISSION_GRANTED){
-            tvLocation.setText("premission granted");
+            tvLocation.setText("permission granted");
         }
         else{
             String[] permissions = {
